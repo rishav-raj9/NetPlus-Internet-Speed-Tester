@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NetPulse Speed Test</title>
+
+<link
+rel="stylesheet"
+href="Untitled-3.css">
+
+</head>
+
+<body>
+
+<div
+class="drawer-overlay"
+id="drawerOverlay">
+</div>
+
+<header class="navbar">
+
+    <div class="logo">
+        &#10022; NETPULSE
+    </div>
+
+    <button
+    class="mobile-menu-btn"
+    id="menuToggle"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-controls="mobileDrawer"
+    aria-expanded="false">
+
+        &#9776;
+
+    </button>
+
+    <div class="nav-right">
+
+        <button class="nav-btn">
+            Menu &#9662;
+        </button>
+
+        <select>
+            <option>English</option>
+            <option>हिन्दी</option>
+            <option>ಕನ್ನಡ</option>
+            <option>தமிழ்</option>
+            <option>తెలుగు</option>
+        </select>
+
+        <button
+        class="theme-btn"
+        id="themeToggle"
+        type="button"
+        aria-label="Toggle light theme"
+        aria-pressed="false">
+            &#9681;
+        </button>
+
+        <button class="nav-btn">
+            Download
+        </button>
+
+        <button class="nav-btn sign-btn">
+            Sign In
+        </button>
+
+    </div>
+
+</header>
+
+<div
+class="mobile-drawer"
+id="mobileDrawer">
+
+    <div class="drawer-header">
+
+        <div class="drawer-title">
+        &#10022; NETPULSE
+        </div>
+
+    </div>
+
+    <button>◎ &nbsp; Language</button>
+    <button>◐ &nbsp; Theme</button>
+    <button>↓ &nbsp; Download App</button>
+    <button>♙ &nbsp; Sign In</button>
+    <button>⚙ &nbsp; Settings</button>
+
+</div>
+
+<main class="container">
+
+    <div class="dashboard">
+
+        <div class="stats-top">
+
+            <div class="metric-card">
+
+                <div class="label">
+                    DOWNLOAD
+                </div>
+
+                <div class="big-value">
+                    <span id="downloadValue">—</span> Mbps
+                </div>
+
+            </div>
+
+            <div class="metric-card">
+
+                <div class="label">
+                    UPLOAD
+                </div>
+
+                <div class="big-value">
+                    <span id="uploadValue">—</span> Mbps
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="latency">
+
+            <div class="latency-card">
+
+                <strong id="pingValue">— ms</strong>
+                <span>Ping</span>
+
+            </div>
+
+            <div class="latency-card">
+
+                <strong id="downloadLatencyValue">— ms</strong>
+                <span>Download latency</span>
+
+            </div>
+
+            <div class="latency-card">
+
+                <strong id="uploadLatencyValue">— ms</strong>
+                <span>Upload latency</span>
+
+            </div>
+
+        </div>
+
+        <div class="gauge-wrapper">
+
+            <div class="gauge">
+
+                <svg viewBox="0 0 300 300">
+
+                    <defs>
+
+                        <linearGradient
+                        id="speedGradient">
+
+                            <stop
+                            offset="0%"
+                            stop-color="#00f5ff"/>
+
+                            <stop
+                            offset="100%"
+                            stop-color="#7b61ff"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <circle
+                    cx="150"
+                    cy="150"
+                    r="110"
+                    fill="none"
+                    stroke="#141414"
+                    stroke-width="18"/>
+
+                    <circle
+                    cx="150"
+                    cy="150"
+                    r="110"
+                    fill="none"
+                    stroke="url(#speedGradient)"
+                    stroke-width="18"
+                    stroke-linecap="round"
+                    stroke-dasharray="520"
+                    stroke-dashoffset="140"
+                    transform="rotate(-210 150 150)"/>
+
+                </svg>
+
+                <div class="speed-center">
+
+                    <div class="speed-number">
+                        Ready
+                    </div>
+
+                    <div class="unit">
+                        Mbps
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="quality-list">
+
+            <div class="quality-item">
+                <span>◎ &nbsp; Browsing</span>
+                <span>—</span>
+            </div>
+
+            <div class="quality-item">
+                <span>⌘ &nbsp; Gaming</span>
+                <span>—</span>
+            </div>
+
+            <div class="quality-item">
+                <span>▷ &nbsp; Streaming</span>
+                <span>—</span>
+            </div>
+
+            <div class="quality-item">
+                <span>▣ &nbsp; Meetings</span>
+                <span>—</span>
+            </div>
+
+        </div>
+
+        <div class="meta">
+
+            <div class="meta-card">
+
+                <div class="meta-title">
+                    Approximate location
+                </div>
+
+                <div class="meta-main">
+                    <span id="userLocation">Locating...</span>
+                </div>
+
+                <div>
+                    Based on your network IP
+                </div>
+
+            </div>
+
+            <div class="meta-card">
+
+                <div class="meta-title">
+                    Test location
+                </div>
+
+                <div class="meta-main">
+                    <span id="edgeLocation">Cloudflare edge</span>
+                </div>
+
+                <div>
+                    Data center handling your test
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="start-area">
+
+            <button class="start-btn" type="button">
+                START SPEED TEST
+            </button>
+
+            <p class="test-status" id="testStatus" role="status" aria-live="polite">
+                Your readings will appear here. The test transfers about 9 MB through Cloudflare.
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+<script src="Untitled-4.js"></script>
+
+</body>
+</html>
